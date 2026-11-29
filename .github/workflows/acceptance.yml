@@ -23,7 +23,8 @@
 # The rest of the story unlocks as the remaining secrets land — until
 # then those classes SKIP with a notice (the floor still runs):
 #   - TF_ACC_BACKUP_* (the R2 coordinates) — the backups composition;
-#     the org must have paid ONCE for backups (the server's paywall).
+#     the org must have paid ONCE for backups or carry the paywall
+#     waiver (the server's paywall).
 #   - TF_ACC_TAILNET_DOMAIN/TF_ACC_TAILSCALE_AUTH_KEY — the gateway.
 #     NOTE: the gateway has no API delete route, so its first
 #     acceptance run is a standing monthly charge; later runs adopt

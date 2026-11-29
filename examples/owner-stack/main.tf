@@ -140,8 +140,9 @@ resource "fluxvale_instance" "apps" {
 # Every instance gets a backups row in the bucket above: same
 # endpoint (composed from the account id), same keys, its own prefix.
 # secret_access_key is write-only — set means applied (or rotated)
-# with each save. The org must have paid once for backups (the
-# platform's paywall; a 403 here means the wallet, not a bug).
+# with each save. The org must have paid once for backups or carry
+# the paywall waiver (the platform's paywall; a 403 here means the
+# wallet, not a bug).
 resource "fluxvale_instance_backups" "apps" {
   for_each = var.instances
 

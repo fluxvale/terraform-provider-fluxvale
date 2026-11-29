@@ -469,8 +469,8 @@ func TestAccInstanceEnvUpdates(t *testing.T) {
 // TestAccInstanceBackups is the R2 wiring from the example stack, for
 // real: one instance, one settings row fed by env-provided R2
 // coordinates. Skips as a class without the full set — and the org
-// must have paid ONCE for backups (the platform's paywall is the
-// server's; a 403 here is that gate, not a bug).
+// must have paid ONCE for backups or carry the paywall waiver (the
+// platform's paywall is the server's; a 403 here is that gate, not a bug).
 func TestAccInstanceBackups(t *testing.T) {
 	if os.Getenv("TF_ACC") == "" {
 		t.Skip("TF_ACC not set — the acceptance lane runs nightly/tags/dispatch, never per-PR (wallet cost)")
