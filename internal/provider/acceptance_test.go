@@ -301,6 +301,7 @@ resource "fluxvale_organization" "acc" {
 				Config:            renamedConfig,
 				ConfigVariables:   accVars(t),
 				ResourceName:      "fluxvale_organization.acc",
+				ImportStateId:     slug, // the resource imports by slug; the state's id is the platform's UUID
 				ImportState:       true,
 				ImportStateVerify: true,
 			},
@@ -1229,8 +1230,12 @@ resource "fluxvale_instance_hostname" "h" {
 				// instance-scoped (there is no GET by hostname id), so
 				// the id is <instance_id>/<hostname_id> — a bare
 				// ImportState would pass only the row id, which the
-				// parser refuses. (The org class's bare import step is
-				// the currently-red shape; do not repeat it.)
+				// parser refuses. The config rides along so the fresh
+				// import working directory holds the module AND its
+				// tfvars — without ConfigVariables the required
+				// api_url and token are unset there.
+				Config:            hostnameConfig,
+				ConfigVariables:   accVars(t),
 				ResourceName:      "fluxvale_instance_hostname.h",
 				ImportState:       true,
 				ImportStateVerify: true,
