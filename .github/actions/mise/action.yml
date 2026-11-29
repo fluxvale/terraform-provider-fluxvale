@@ -119,6 +119,7 @@ runs:
         pins_x64() {
           case "$1" in
             2026.9.14) echo "2b289d1b3074e0b1d3f95bad0bd78bbc517c1a5bcb020cbc1643d260f5d1a351" ;;
+            2026.10.18) echo "e97c38973336aa2ff350fea50f47b412b266fe263b102b7200ff1e9b118c6942" ;;
             *) return 1 ;;
           esac
         }
