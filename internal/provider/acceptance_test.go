@@ -237,6 +237,16 @@ func TestAccOrganization(t *testing.T) {
 
 	slug := fmt.Sprintf("acc-org-%d", time.Now().UnixNano())
 
+	// renamedConfig is step 2's module and the import step's module: the
+	// import verifies the renamed state, so both steps must carry the
+	// same configuration.
+	renamedConfig := accVarDecls + fmt.Sprintf(`
+resource "fluxvale_organization" "acc" {
+  name = "Acceptance Org Renamed"
+  slug = %q
+}
+`, slug)
+
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: accProtoV6(),
 		PreCheck:                 func() { accPreCheck(t) },
@@ -275,12 +285,7 @@ resource "fluxvale_organization" "acc" {
 			},
 			{
 				// The rename is an in-place PATCH: same id, same slug.
-				Config: accVarDecls + fmt.Sprintf(`
-resource "fluxvale_organization" "acc" {
-  name = "Acceptance Org Renamed"
-  slug = %q
-}
-`, slug),
+				Config:          renamedConfig,
 				ConfigVariables: accVars(t),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr("fluxvale_organization.acc", "name", "Acceptance Org Renamed"),
@@ -288,7 +293,15 @@ resource "fluxvale_organization" "acc" {
 				),
 			},
 			{
+				// The import runs in a fresh working directory seeded with
+				// this step's config and ONLY this step's variables —
+				// without ConfigVariables the module's required api_url
+				// and token are unset and the CLI refuses the import
+				// before the provider is ever contacted.
+				Config:            renamedConfig,
+				ConfigVariables:   accVars(t),
 				ResourceName:      "fluxvale_organization.acc",
+				ImportStateId:     slug, // the resource imports by slug; the state's id is the platform's UUID
 				ImportState:       true,
 				ImportStateVerify: true,
 			},
@@ -1217,8 +1230,12 @@ resource "fluxvale_instance_hostname" "h" {
 				// instance-scoped (there is no GET by hostname id), so
 				// the id is <instance_id>/<hostname_id> — a bare
 				// ImportState would pass only the row id, which the
-				// parser refuses. (The org class's bare import step is
-				// the currently-red shape; do not repeat it.)
+				// parser refuses. The config rides along so the fresh
+				// import working directory holds the module AND its
+				// tfvars — without ConfigVariables the required
+				// api_url and token are unset there.
+				Config:            hostnameConfig,
+				ConfigVariables:   accVars(t),
 				ResourceName:      "fluxvale_instance_hostname.h",
 				ImportState:       true,
 				ImportStateVerify: true,
