@@ -33,7 +33,7 @@ import (
 //	TF_ACC_APP_SLUG           optional catalog app, default "forgejo"
 //	TF_ACC_BACKUP_ENDPOINT/BUCKET/ACCESS_KEY_ID/SECRET_ACCESS_KEY
 //	                          optional R2 target — the backups test skips without
-//	                          the full set (the org must have paid once for backups)
+//	                          the full set (the org must have paid once or carry the paywall waiver)
 //	TF_ACC_TAILNET_DOMAIN + TF_ACC_TAILSCALE_AUTH_KEY
 //	                          optional — the legacy (auth_key) gateway class skips
 //	                          without the pair (the gateway persists after destroy
@@ -118,7 +118,7 @@ func accPreCheck(t *testing.T) {
 	if os.Getenv("TF_ACC_API_URL") == "" || os.Getenv("TF_ACC_PAT") == "" {
 		t.Fatalf("TF_ACC_API_URL and TF_ACC_PAT must be set — mint a PAT on the platform " +
 			"(scopes instances:write backups:write gateways:write catalog:read organizations:read organizations:write; " +
-			"the org must have paid once for backups)")
+			"the org must have paid once or carry the paywall waiver)")
 	}
 }
 
@@ -482,8 +482,8 @@ func TestAccInstanceEnvUpdates(t *testing.T) {
 // TestAccInstanceBackups is the R2 wiring from the example stack, for
 // real: one instance, one settings row fed by env-provided R2
 // coordinates. Skips as a class without the full set — and the org
-// must have paid ONCE for backups (the platform's paywall is the
-// server's; a 403 here is that gate, not a bug).
+// must have paid ONCE for backups or carry the paywall waiver (the
+// platform's paywall is the server's; a 403 here is that gate, not a bug).
 func TestAccInstanceBackups(t *testing.T) {
 	if os.Getenv("TF_ACC") == "" {
 		t.Skip("TF_ACC not set — the acceptance lane runs nightly/tags/dispatch, never per-PR (wallet cost)")

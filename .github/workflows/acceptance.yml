@@ -23,7 +23,8 @@
 # The rest of the story unlocks as the remaining secrets land — until
 # then those classes SKIP with a notice (the floor still runs):
 #   - TF_ACC_BACKUP_* (the R2 coordinates) — the backups composition;
-#     the org must have paid ONCE for backups (the server's paywall).
+#     the org must have paid ONCE for backups or carry the paywall
+#     waiver (the server's paywall).
 #   - TF_ACC_TAILNET_DOMAIN/TF_ACC_TAILSCALE_AUTH_KEY — the gateway.
 #     NOTE: the gateway has no API delete route, so its first
 #     acceptance run is a standing monthly charge; later runs adopt
@@ -132,7 +133,7 @@ jobs:
         env:
           TF_ACC_PAT: ${{ secrets.TF_ACC_PAT }}
         run: |
-          test -n "$TF_ACC_PAT" || { echo "::error::TF_ACC_PAT is not set — mint per the platform's deployment docs (scopes instances:write backups:write gateways:write catalog:read organizations:read organizations:write; the org must have paid once for backups)"; exit 1; }
+          test -n "$TF_ACC_PAT" || { echo "::error::TF_ACC_PAT is not set — mint per the platform's deployment docs (scopes instances:write backups:write gateways:write catalog:read organizations:read organizations:write; the org must have paid once or carry the paywall waiver)"; exit 1; }
 
       - name: Run the acceptance tests
         env:

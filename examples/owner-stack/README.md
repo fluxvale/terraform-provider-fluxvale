@@ -208,8 +208,8 @@ panel's Access tab. It applies unconditionally, so remove the
 resource to skip it entirely; to adopt an existing gateway, import it —
 neither credential is needed:
 `terraform import fluxvale_access_gateway.owner <org_id_or_slug>`.
-And **backups need the org to have paid once** — a 403 on the first
-backups save is the wallet, not a bug.
+And **backups need the org to have paid once or carry the paywall
+waiver** — a 403 on the first backups save is the wallet, not a bug.
 
 A third, for upgrades: **bumping an instance's version pin replaces
 it, and the teardown deletes the old instance's app-data volume** —
