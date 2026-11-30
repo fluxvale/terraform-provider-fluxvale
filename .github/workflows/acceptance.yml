@@ -48,6 +48,9 @@
 #     TAILSCALE_CLIENT_SECRET — until they exist this resolves to
 #     empty and the pair class skips (like the other optional tiers).
 #   - TF_ACC_DOMAIN — the custom domain class.
+#   - TF_ACC_HOSTNAME_DOMAIN — the instance-hostname class (a standing
+#     VERIFIED custom domain in the org; the test file's header names
+#     the scopes).
 #   - TF_ACC_POCKET_ID_INSTANCE_ID — the PocketID SSO class (the
 #     PocketID instance id; public + custody-ready, flag on). Optional
 #     TF_ACC_SSO_APP_SLUG overrides the SSO app (default vaultwarden).
@@ -167,6 +170,7 @@ jobs:
           TF_ACC_TAILSCALE_CLIENT_ID: ${{ secrets.TAILSCALE_CLIENT_ID }}
           TF_ACC_TAILSCALE_CLIENT_SECRET: ${{ secrets.TAILSCALE_CLIENT_SECRET }}
           TF_ACC_DOMAIN: ${{ secrets.TF_ACC_DOMAIN }}
+          TF_ACC_HOSTNAME_DOMAIN: ${{ secrets.TF_ACC_HOSTNAME_DOMAIN }}
           TF_ACC_POCKET_ID_INSTANCE_ID: ${{ secrets.TF_ACC_POCKET_ID_INSTANCE_ID }}
           TF_ACC_SSO_APP_SLUG: ${{ secrets.TF_ACC_SSO_APP_SLUG }}
           # plugin-testing registers the in-process provider under its
