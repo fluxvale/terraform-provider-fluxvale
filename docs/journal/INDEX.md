@@ -8,3 +8,4 @@ file, and summarize the outcome in one line. Entries follow
 | Issue | Entry | Summary |
 | --- | --- | --- |
 | [#36](https://github.com/fluxvale/terraform-provider-fluxvale/issues/36) | [0036-adopt-workflow-v0.2.0.md](0036-adopt-workflow-v0.2.0.md) | Adopted shared workflow v0.2.0: the profile's required practices stand up, pr-check lands advisory. |
+| [#38](https://github.com/fluxvale/terraform-provider-fluxvale/issues/38) | [0038-adopt-workflow-v0.3.0.md](0038-adopt-workflow-v0.3.0.md) | Adopted shared workflow v0.3.0: pr-check is required and merge-blocking via the organization ruleset; the local copy is deleted. |
