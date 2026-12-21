@@ -50,18 +50,25 @@ git config user.email terence@fluxvale.com
 
 ## Dev loop
 
-`mise install` (Go + OpenTofu, pinned), then the gates CI runs:
+`mise install` (Go, OpenTofu, just, shellcheck — pinned), then the
+gates CI runs, as one command:
 
 ```sh
-gofmt -l . && go vet ./... && go test ./... && go build ./...
-./scripts/test-check-tag-version.sh && shellcheck scripts/*.sh
-mise x -- tofu fmt -check -recursive examples
-TFPROVIDER_E2E=1 mise x -- go test ./internal/provider -run TestRealTofuSmoke -count=1 -v
+mise x -- just check
 ```
 
-The real-tofu smoke is offline (an httptest fake API +
-`dev_overrides`); the acceptance lane (`.github/workflows/acceptance.yml`,
-nightly) runs the same suite against a real org.
+`just check` chains the Justfile recipes — lint (gofmt, `go vet`,
+shellcheck, `tofu fmt` over the examples), test (tests, build, the
+release-tag fixtures), audit, and the real-tofu smoke. `mise x --
+just` lists the recipes for running one at a time. The audit is the
+vulnerability scan CI also runs — govulncheck, pinned to the same
+`v1.9.0` — and needs the network on every run: the `go run` module
+fetch plus the Go vulnerability database. The smoke's first phase
+(`dev_overrides` against the httptest fake API) is offline; its
+mirror-install phase contacts registry.terraform.io at `tofu init`.
+A cold Go module cache also needs the network once. The acceptance
+lane (`.github/workflows/acceptance.yml`, nightly) runs the
+credentialed acceptance suite (`TestAcc`) against a real org.
 
 Debugger-attached: `go run . -debug` and follow the printed
 `TF_REATTACH_PROVIDERS` export.
