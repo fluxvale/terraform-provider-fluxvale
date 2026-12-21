@@ -3,7 +3,7 @@
 ## Links
 
 - Issue: [#36](https://github.com/fluxvale/terraform-provider-fluxvale/issues/36)
-- Pull request: pending (draft opens with this entry)
+- Pull request: [#37](https://github.com/fluxvale/terraform-provider-fluxvale/pull/37)
 
 ## Problem
 

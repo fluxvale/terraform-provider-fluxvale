@@ -14,4 +14,4 @@ does not read this file.
 - Adopted the shared workflow v0.2.0 — the issue journal, subsystem
   knowledge notes, decision records, reviewer procedure, self-merge
   policy and the advisory pr-check lane
-  ([#36](https://github.com/fluxvale/terraform-provider-fluxvale/issues/36))
+  ([#37](https://github.com/fluxvale/terraform-provider-fluxvale/pull/37))
