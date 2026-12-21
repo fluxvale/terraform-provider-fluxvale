@@ -2,7 +2,7 @@
 
 ## FluxVale workflow
 
-Follow the [provider profile (workflow v0.1.0)](https://github.com/fluxvale/.github/blob/ac8e12aa43597ed5050a518007720b51883d3eef/docs/workflow.md).
+Follow the [provider profile (workflow v0.2.0)](https://github.com/fluxvale/.github/blob/5ad4660b13f25fd2126b0311014275a8e6bbecdd/docs/workflow.md).
 Keep project-specific checks and review requirements in force.
 
 - Start with an issue and a unique sibling worktree from fresh `origin/main`.
@@ -11,14 +11,45 @@ Keep project-specific checks and review requirements in force.
   `mise x -- just` to list commands. Report failed or unavailable checks.
 - Open a focused draft PR with a Conventional Commit title. Use `Closes #N`
   for completed work or `Refs #N` for partial work. Include evidence and
-  update relevant decisions, knowledge and release notes.
-- Get independent review of substantive changes. Resolve blockers and
-  threads, track deferred findings and verify CI on the latest revision.
-  Maintainers approve changes to agent instructions, CI and trust boundaries.
-- Squash merge through a PR when authorized. Verify the merge on main
-  before cleaning up your worktree and branch.
+  update the records the profile requires: durable trade-offs in
+  [docs/decisions/](docs/decisions/), subsystem invariants in
+  [docs/knowledge/](docs/knowledge/), the investigation trail in
+  [docs/journal/](docs/journal/) (one entry per issue, indexed), and a
+  line under Unreleased in [CHANGELOG.md](CHANGELOG.md) per notable
+  change, with the PR link.
+- Get independent review of substantive changes following
+  [.agents/skills/pr-review/SKILL.md](.agents/skills/pr-review/SKILL.md).
+  Resolve blockers and threads, track deferred findings and verify CI on
+  the latest revision. Maintainers approve changes to agent
+  instructions, CI and trust boundaries.
+- Squash merge through a PR when authorized — see the self-merge policy
+  below. Verify the merge commit's CI on main, remove only the task's
+  clean worktree and merged branch, sync main when safe and update the
+  issue with the outcome.
 
 The real OpenTofu smoke test is local. Keep credentialed acceptance tests and release signing separate. Verify consumer compatibility for schema changes.
+
+## Self-merge policy
+
+Agents do not self-merge. Squash merge only with the maintainer's
+approval of the current revision, or when the maintainer explicitly
+permits self-merge for the task in its issue or PR. Protected paths
+need maintainer review of the current revision regardless of any
+standing permission:
+
+- `AGENTS.md` and `.agents/` — agent instructions and the reviewer
+  procedure
+- `.github/` and `.coderabbit.yaml` — CI, the acceptance lane's secret
+  references, release engineering, automation config
+- `internal/provider/version.go`, `scripts/` and
+  `terraform-provider-signing.asc` — release wiring and the signing
+  trust boundary
+- `docs/guides/compatibility.md` — the binding consumer contract
+- `mise.toml` and `mise.lock` — the toolchain pins
+
+`pr-check` ([.github/workflows/pr-check.yml](.github/workflows/pr-check.yml))
+is advisory by design: never add it to a required or aggregate job —
+making it merge-blocking is a separate maintainer decision.
 
 Working agreements for this repo — the Terraform/OpenTofu provider
 for FluxVale, extracted from the platform monorepo
