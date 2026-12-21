@@ -1,6 +1,8 @@
 # 0001 — Adopt the shared workflow v0.2.0
 
-- **Status** Accepted on merge
+- **Status** Accepted on merge — the advisory pr-check lane this record
+  added is superseded by [0002](0002-adopt-shared-workflow-v0.3.0.md):
+  pr-check is required and merge-blocking via the organization ruleset.
 - **Date** 2026-12-21
 
 ## Context

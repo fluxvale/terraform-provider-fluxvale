@@ -9,6 +9,14 @@ does not read this file.
 
 ## [Unreleased]
 
+### Changed
+
+- pr-check is now required and merge-blocking via the organization
+  ruleset (shared workflow v0.3.0, pinned at
+  `f3a87eac78e80aa01432ca887bdff4e389f891f0`); the repository's own
+  advisory pr-check workflow copy is deleted
+  ([#39](https://github.com/fluxvale/terraform-provider-fluxvale/pull/39))
+
 ### Added
 
 - Adopted the shared workflow v0.2.0 — the issue journal, subsystem

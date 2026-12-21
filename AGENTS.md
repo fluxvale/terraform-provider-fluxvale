@@ -2,16 +2,20 @@
 
 ## FluxVale workflow
 
-Follow the [provider profile (workflow v0.2.0)](https://github.com/fluxvale/.github/blob/5ad4660b13f25fd2126b0311014275a8e6bbecdd/docs/workflow.md).
+Follow the [provider profile (workflow v0.3.0)](https://github.com/fluxvale/.github/blob/f3a87eac78e80aa01432ca887bdff4e389f891f0/docs/workflow.md)
+pinned by full commit SHA: the standard loop — issue first, one sibling
+worktree per task, local verification, draft PRs, review, merge
+authority and teardown — is defined there once for every repository.
 Keep project-specific checks and review requirements in force.
 
-- Start with an issue and a unique sibling worktree from fresh `origin/main`.
-  Leave other worktrees alone and stage intended paths explicitly.
 - Run `mise install` and `mise x -- just check` from the root. Use
   `mise x -- just` to list commands. Report failed or unavailable checks.
-- Open a focused draft PR with a Conventional Commit title. Use `Closes #N`
-  for completed work or `Refs #N` for partial work. Include evidence and
-  update the records the profile requires: durable trade-offs in
+- Open a focused draft PR with a Conventional Commit title and an issue
+  reference in the body: `Closes #N` for completed work, `Refs #N` for
+  partial work, `Part of #N` for a slice of an umbrella issue. The
+  required `pr-check` gate validates both — see the self-merge policy
+  below. Include evidence and update the records the profile requires:
+  durable trade-offs in
   [docs/decisions/](docs/decisions/), subsystem invariants in
   [docs/knowledge/](docs/knowledge/), the investigation trail in
   [docs/journal/](docs/journal/) (one entry per issue, indexed), and a
@@ -47,9 +51,15 @@ standing permission:
 - `docs/guides/compatibility.md` — the binding consumer contract
 - `mise.toml` and `mise.lock` — the toolchain pins
 
-`pr-check` ([.github/workflows/pr-check.yml](.github/workflows/pr-check.yml))
-is advisory by design: never add it to a required or aggregate job —
-making it merge-blocking is a separate maintainer decision.
+`pr-check` is required and merge-blocking: the organization ruleset
+requires the shared workflow `.github/workflows/pr-check.yml` from
+fluxvale/.github, pinned at
+`f3a87eac78e80aa01432ca887bdff4e389f891f0` (v0.3.0), on this
+repository's default branch. This repository keeps no copy of that
+workflow — never re-add one, and never add an exception that lets
+`pr-check` fail or skip. The shared rules change in one place,
+fluxvale/.github; repository-specific PR metadata rules beyond the
+shared ones stay here as separate checks.
 
 Working agreements for this repo — the Terraform/OpenTofu provider
 for FluxVale, extracted from the platform monorepo
