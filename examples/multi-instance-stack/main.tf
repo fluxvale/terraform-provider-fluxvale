@@ -1,10 +1,10 @@
-# The owner's production stack as one root module (#482's rider): one
-# R2 bucket feeding every instance's backups, the tailnet access
-# gateway for the private ones, the instances tying it together, and
-# the dogfood custom-domain pairings carried as placeholders.
+# A multi-instance stack as one root module: one R2 bucket feeding
+# every instance's backups, the tailnet access gateway for the
+# private ones, the instances tying it together, and custom-domain
+# registrations carried as optional per-instance values.
 # SKELETON — placeholder variables only. The real values arrive at the
 # pairing step (README.md) and live in a gitignored terraform.tfvars;
-# nothing applies until the owner fills them in and runs it himself.
+# nothing applies until you fill them in and run it.
 
 terraform {
   # 1.13 is the OpenTofu floor for write-only env inputs and the
@@ -55,9 +55,9 @@ provider "fluxvale" {
   # which is the fallback when it's null — the preferred shape (no
   # token in any file). Never hardcode.
   token = var.fluxvale_pat
-  # No "organization": the owner's token belongs to his sole
-  # organization, so every resource resolves it; with several
-  # memberships the provider errors, never picks.
+  # No "organization": a token with a sole organization resolves it
+  # everywhere; with several memberships the provider errors, never
+  # picks.
 }
 
 provider "cloudflare" {
@@ -155,18 +155,18 @@ resource "fluxvale_instance_backups" "apps" {
   retention_keep    = each.value.retention_keep
 }
 
-# Custom-domain registrations, for the dogfood pairings: setting an
-# instance's `domain` (var.instances) registers the NAME on the
-# private-access edge — the registration is the domain row. Each
-# instance's label under it is a fluxvale_instance_hostname resource
-# (instance_id + access_domain_id + label), minted under the verified
-# domain — see docs/resources/instance_hostname.md and examples/
-# personal-stack's custom-addresses.tf. The skeleton's defaults leave
-# every domain null — forgejo → git.fluxvale.com and umami →
-# analytics.fluxvale.com ride as documented placeholders
-# (terraform.tfvars.example). Registration passes the org-wallet
-# gate, and the create waits out DNS-01 (45m) — see examples/
-# personal-stack's custom-domain.tf for the full notes.
+# Custom-domain registrations: setting an instance's `domain`
+# (var.instances) registers the NAME on the private-access edge —
+# the registration is the domain row. Each instance's label under it
+# is a fluxvale_instance_hostname resource (instance_id +
+# access_domain_id + label), minted under the verified domain — see
+# docs/resources/instance_hostname.md and examples/personal-stack's
+# custom-addresses.tf. The skeleton's defaults leave every domain
+# null — set a domain on any instance row to register it (a
+# commented example row rides terraform.tfvars.example).
+# Registration passes the org-wallet gate, and the create waits out
+# DNS-01 (45m) — see examples/personal-stack's custom-domain.tf for
+# the full notes.
 resource "fluxvale_custom_domain" "apps" {
   for_each = { for k, v in var.instances : k => v if v.domain != null }
 
@@ -179,7 +179,7 @@ resource "fluxvale_custom_domain" "apps" {
   }
 }
 
-# The org's private access: the gateway joins the owner's tailnet and
+# The org's private access: the gateway joins your tailnet and
 # attaches every private instance (the attach waits the gateway to
 # :active). The gateway is an org singleton that bills monthly, needs
 # the org wallet paid AND funded (its create's paywall), and has NO
@@ -189,8 +189,8 @@ resource "fluxvale_custom_domain" "apps" {
 # to skip it. If the org already has one, ADOPT it by import —
 # neither credential is needed (an import reads the existing gateway;
 # leave the pair unset): `terraform import
-# fluxvale_access_gateway.owner <org_id_or_slug>`.
-resource "fluxvale_access_gateway" "owner" {
+# fluxvale_access_gateway.gateway <org_id_or_slug>`.
+resource "fluxvale_access_gateway" "gateway" {
   tailnet_domain = var.tailnet_domain
 
   # The OAuth client pair — the preferred credential: the platform

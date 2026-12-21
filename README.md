@@ -19,9 +19,9 @@ The registry-rendered docs live in [`docs/`](docs/index.md) — the
 provider page, per-resource and per-data-source pages, and the
 [install guide](docs/guides/install.md). Working examples:
 
-- [`examples/owner-stack`](examples/owner-stack) — the owner's whole
-  stack as one root module: R2 bucket, tailnet access gateway,
-  instances, backups, custom domains
+- [`examples/multi-instance-stack`](examples/multi-instance-stack) — a whole
+  multi-instance stack as one root module: R2 bucket, tailnet access
+  gateway, instances, backups, custom domains
 - [`examples/personal-stack`](examples/personal-stack) — the
   single-instance teaching example
 - [`examples/team-org`](examples/team-org) — a team organization and

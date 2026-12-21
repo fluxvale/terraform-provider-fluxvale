@@ -8,7 +8,7 @@ output "instance_urls" {
 
 output "gateway_host" {
   description = "The gateway's MagicDNS name — the private instances answer through it (per-instance addresses: the panel's Access tab)."
-  value       = "${fluxvale_access_gateway.owner.hostname}.${var.tailnet_domain}"
+  value       = "${fluxvale_access_gateway.gateway.hostname}.${var.tailnet_domain}"
 }
 
 output "instance_ids" {
@@ -17,7 +17,7 @@ output "instance_ids" {
 }
 
 output "domain_states" {
-  description = "Verification state per registered custom domain (verified = issuance, NOT resolution — personal-stack's README). Empty until the dogfood pairings land."
+  description = "Verification state per registered custom domain (verified = issuance, NOT resolution — personal-stack's README). Empty while every instance's domain is null."
   value       = { for k, d in fluxvale_custom_domain.apps : k => d.state }
 }
 
