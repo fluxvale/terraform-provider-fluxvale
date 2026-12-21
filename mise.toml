@@ -14,12 +14,8 @@
 lockfile = true
 
 [tools]
-# Same pin discipline as the monorepo lanes: the compiler pair must
-# not drift. 1.26.11 = the stdlib security fix for the net/http
-# vulnerability govulncheck flagged on the first run of this repo's
-# gate (fixed in go1.26.11; the extraction started at the monorepo's
-# 1.26.10 pin).
-go = "1.26.11"
+# Keep the compiler patch current for the CI standard library audit.
+go = "1.26.12"
 
 # The `tofu` binary — the real-tofu smoke gate in ci.yml (a real CLI
 # driving the real binary; in-process framework tests can't catch a
