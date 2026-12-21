@@ -62,11 +62,13 @@ shellcheck, `tofu fmt` over the examples), test (tests, build, the
 release-tag fixtures), audit, and the real-tofu smoke. `mise x --
 just` lists the recipes for running one at a time. The audit is the
 vulnerability scan CI also runs — govulncheck, pinned to the same
-`v1.9.0` — and the one gate that needs the network: the `go run`
-module fetch plus the Go vulnerability database. The smoke stays
-offline (an httptest fake API + `dev_overrides`); the acceptance
-lane (`.github/workflows/acceptance.yml`, nightly) runs the same
-suite against a real org.
+`v1.9.0` — and needs the network on every run: the `go run` module
+fetch plus the Go vulnerability database. The smoke's first phase
+(`dev_overrides` against the httptest fake API) is offline; its
+mirror-install phase contacts registry.terraform.io at `tofu init`.
+A cold Go module cache also needs the network once. The acceptance
+lane (`.github/workflows/acceptance.yml`, nightly) runs the
+credentialed acceptance suite (`TestAcc`) against a real org.
 
 Debugger-attached: `go run . -debug` and follow the printed
 `TF_REATTACH_PROVIDERS` export.
