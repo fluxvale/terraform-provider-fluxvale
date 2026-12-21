@@ -1,9 +1,9 @@
-# The owner's personal stack (example)
+# The personal stack (example)
 
-The shape of the stack this provider exists to manage — #482's
-acceptance story, placeholders only. The owner fills
-`terraform.tfvars.example → terraform.tfvars` and runs the acceptance
-plan/apply/destroy against the owner's real organization.
+The shape of the stack this provider exists to manage (see #482) —
+placeholders only. You fill
+`terraform.tfvars.example → terraform.tfvars` and run the acceptance
+plan/apply/destroy against your organization.
 
 ## What it models
 
@@ -11,7 +11,7 @@ plan/apply/destroy against the owner's real organization.
   always-on) — the everyday public box.
 - **A private instance** (memos-class, 0.5 CPU / 512 MB / 2 GB,
   exposure `private`) — reachable only through the access gateway.
-- **The access gateway**, joined to the owner's tailnet, with the
+- **The access gateway**, joined to your tailnet, with the
   private instance attached via its `instances` set (the attach waits
   the gateway to `active`).
 - **One R2 bucket** created by the cloudflare provider, feeding BOTH
@@ -31,16 +31,16 @@ resolves each version var to the `app_version_id` the instances pin.
 Copy `terraform.tfvars.example` to `terraform.tfvars`, replace every
 placeholder. Preferred credential path: leave `fluxvale_pat` null and
 `export FLUXVALE_PAT=fvpat_…` — no secrets in files. The rest (R2 keys,
-Cloudflare token, Tailscale auth key, domain) come from the owner's
+Cloudflare token, Tailscale auth key, domain) come from your
 accounts.
 
 ## Acceptance
 
 Acceptance is a real `tofu plan` → `tofu apply` → `tofu destroy`
-against the owner's real organization — NOT this repo's CI. CI's gate
+against your real organization — NOT this repo's CI. CI's gate
 (`internal/provider/e2e_test.go`: a real OpenTofu CLI driving the real
-binary against a fake API) proves the provider drives tofu; only the
-owner can prove the org accepts this stack. Rehearse against staging
+binary against a fake API) proves the provider drives tofu; only you
+can prove your org accepts this stack. Rehearse against staging
 (`api_url` override), then production. `destroy` is part of the
 acceptance: everything here tears down, except the access gateway —
 destroying it removes it from state only (the API has no delete route;
@@ -60,10 +60,9 @@ together.
 
 ## Notes
 
-- Organization resolution: no resource names an `organization` — the
-  token belongs to the owner's sole organization and everything
-  resolves to it. With several memberships the provider errors rather
-  than pick.
+- Organization resolution: no resource names an `organization` —
+  resources fall back to your sole organization. With several
+  memberships the provider errors rather than pick.
 - `secret_access_key` is write-only (set ⇒ rotated on every save); the
   R2 keys are account-level credentials minted in the Cloudflare
   dashboard — no TF resource manages them.

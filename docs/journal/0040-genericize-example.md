@@ -7,20 +7,21 @@
 
 ## Problem
 
-The public example directory (`examples/owner-stack/`, named after a
-private repository) and its README described the maintainer's
+The public example directory (the previous directory name derived
+from a private repository) and its README described the maintainer's
 personal production setup: the README opened as "the owner's personal
 production stack, codified", cited the internal issue that tracked
 it, carried the internal dogfood initiative's planned production
-domain pairings, and referred to the owner with gendered pronouns
-("himself", "his"). Public repositories must not name private
-repositories or carry operational detail, and the examples are
-copy-paste surface for users, not a personal runbook.
+domain pairings, and referred to the owner with gendered pronouns.
+Public repositories must not name private repositories or carry
+operational detail, and the examples are copy-paste surface for
+users, not a personal runbook.
 
 ## Findings
 
-- Repo-wide case-insensitive grep for `owner-stack` / `owner stack`
-  beyond the example directory itself found exactly three sites:
+- Repo-wide case-insensitive grep for the previous directory name
+  (path form and prose form) beyond the example directory itself
+  found exactly three sites:
   README.md (the examples bullet), docs/index.md (the guides line)
   and docs/resources/access_gateway.md (the secret-handling note).
   No references in the guides, the Justfile, scripts/, the workflows,
@@ -39,8 +40,9 @@ copy-paste surface for users, not a personal runbook.
   spurious-replacement wart is tracked in this repo as
   [#2](https://github.com/fluxvale/terraform-provider-fluxvale/issues/2),
   so the rewritten README cites #2 instead of a dead internal link.
-- `examples/personal-stack/` carries the same owner framing (README
-  and main.tf header) — out of scope here, noted as a follow-up.
+- `examples/personal-stack/` carried the same owner framing (README
+  and main.tf header) — this PR's review flagged it as a blocker;
+  handled here rather than deferred.
 
 ## Decisions
 
@@ -58,13 +60,16 @@ copy-paste surface for users, not a personal runbook.
   the import command updated to match) — resources, variables,
   defaults and validations untouched; `tofu fmt -check` and
   `tofu init`/`tofu validate` verify.
-- No history rewrite: the old name remains reachable in git history;
-  this entry and the CHANGELOG name the old path once each, as the
-  factual record of the move.
+- `examples/personal-stack/` gets the same generic-voice rewrite:
+  README and main.tf comments address the reader — no
+  personal-production, real-organization or tailnet-of-owner
+  framing; technical content and .tf semantics unchanged, and the
+  public #482 reference stays.
+- No history rewrite: the previous directory name remains reachable
+  in git history; this entry and the CHANGELOG record the move
+  without spelling it out.
 
 ## Follow-ups
 
-- Give `examples/personal-stack/` the same generic-voice treatment
-  (separate issue if wanted).
 - The gateway wart cited by the README is [#2](https://github.com/fluxvale/terraform-provider-fluxvale/issues/2);
   the fix belongs to the provider, not this example.
