@@ -1,9 +1,9 @@
-# The owner's personal stack (#482's acceptance): a public app, a
-# private app behind the access gateway, one R2 bucket feeding both
-# instances' backups, and the org's custom domain. PLACEHOLDERS ONLY —
-# fill in the real values yourself (terraform.tfvars.example →
-# terraform.tfvars) and run the plan/apply/destroy against your real
-# org; nothing real belongs in git.
+# The personal stack (see #482): a public app, a private app behind
+# the access gateway, one R2 bucket feeding both instances' backups,
+# and the custom domain. PLACEHOLDERS ONLY — fill in the real values
+# yourself (terraform.tfvars.example → terraform.tfvars) and run the
+# plan/apply/destroy against your real org; nothing real belongs in
+# git.
 
 terraform {
   required_providers {
@@ -24,9 +24,9 @@ provider "fluxvale" {
   # unset/null — so the preferred shape is leaving it null and
   # exporting FLUXVALE_PAT (no secrets in files). Never hardcode.
   token = var.fluxvale_pat
-  # No "organization" here: the token belongs to the owner's sole
-  # organization, so every resource resolves it — naming it is only
-  # needed with several memberships (the provider errors, never picks).
+  # No "organization" here: resources fall back to your sole
+  # organization — naming it is only needed with several memberships
+  # (the provider errors, never picks).
 }
 
 provider "cloudflare" {

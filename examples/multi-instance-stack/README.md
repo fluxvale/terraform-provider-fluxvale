@@ -1,12 +1,11 @@
-# The owner stack (one root module)
+# The multi-instance stack (one root module)
 
-The owner's personal production stack, codified: one R2 bucket
+A whole multi-instance stack as one root module: one R2 bucket
 feeding every instance's backups, the tailnet access gateway for the
-private instances, and the instances tying it together — the #482
-rider. This is a **skeleton**: placeholder variables only, nothing
-real in git, nothing applies until the owner fills in
-`terraform.tfvars` and runs it himself. The pairing step below is the
-checklist for exactly that.
+private instances, and the instances tying it together. This is a
+**skeleton**: placeholder variables only, nothing real in git,
+nothing applies until you fill in `terraform.tfvars` and run it. The
+pairing step below is the checklist for exactly that.
 
 The single-instance teaching example with explicit resource pairs
 lives next door in
@@ -21,8 +20,8 @@ lives next door in
   always-on forgejo, memos and kavita private behind the gateway.
   Versions are explicit pins (bumping replaces the instance — the
   volume caveat under "Run and verify"; the catalog's row order is
-  semver-newest-first (#700), but a pin preconditions against the
-  catalog at plan and survives re-ordering — no "first row" shortcut
+  semver-newest-first, but a pin preconditions against the catalog
+  at plan and survives re-ordering — no "first row" shortcut
   in code, on purpose).
 - **Encrypted state and plan** — the root module declares OpenTofu's
   `encryption` block with `enforced = true`, keyed by
@@ -45,10 +44,10 @@ lives next door in
 - **Custom-domain registrations per instance**
   (`var.instances.<name>.domain`) — setting a domain registers the
   NAME on the private-access edge; nothing serves it yet (there is no
-  instance-domain attachment in the platform — that link is the
-  dogfood plan's to build). The dogfood pairings — forgejo →
-  `git.fluxvale.com`, umami → `analytics.fluxvale.com` — ride as
-  documented placeholder rows; the defaults register nothing.
+  instance-domain attachment in the platform — see "Deliberately not
+  decided here" below). The defaults set no domain: an apply
+  registers nothing until you fill one in (a commented example row
+  rides `terraform.tfvars.example`).
 
 The dependency graph IS the apply order — one `tofu apply` handles
 it, no manual steps: backups rows follow their instance and the
@@ -69,7 +68,7 @@ instance.
 | `tailscale_client_id` | Tailscale admin console → Settings → OAuth clients — generate one client with the scopes the platform needs (`auth_keys`, `dns`, `devices:routes` write, `devices:core:read`), scoped to the `fluxvale-gateway` tag (the platform's minted join keys carry that tag, so the client's tags must include it or the join fails) | `terraform.tfvars` — the client id is public identity, not a secret |
 | `tailscale_client_secret` | the same OAuth client — the secret is shown ONCE at creation (store it in your secret manager immediately) | `export TF_VAR_tailscale_client_secret=…` — **only** the environment, never a file, never `terraform.tfvars` (like `FLUXVALE_PAT`) |
 | `instances` | the catalog (listing one-liner below) + app/version/size choices | optional, `terraform.tfvars` |
-| `instances[].domain` | the dogfood plan — `git.fluxvale.com` (forgejo) and `analytics.fluxvale.com` (umami) are the placeholder pairings | optional, `terraform.tfvars` — left unset until that plan lands |
+| `instances[].domain` | decision — the custom domain to register for that instance (the commented example row uses a placeholder) | optional, `terraform.tfvars` — left unset, nothing registers |
 
 The OAuth client's scopes match the workflow's acceptance preflight
 (`.github/workflows/acceptance.yml`); mint once, reuse. The client id
@@ -88,10 +87,9 @@ tofu console
 > [for v in data.fluxvale_app_versions.all["memos"].app_versions : v.version]
 ```
 
-NB the versions list is semver-newest-first (the API's own order
-since #700 — `3.4.1` sits above `3.4.1-bundled`, a pre-release
+NB the versions list is semver-newest-first (a pre-release
 sorts below its release). Reading `app_versions[0]` as "newest" is
-now correct; the instances above still pin explicitly because a pin
+correct; the instances above still pin explicitly because a pin
 survives re-ordering and new releases.
 
 ## Install the providers (once)
@@ -164,7 +162,7 @@ accepted design, not a shipped fallback — do not rely on it yet.
 ## Run and verify
 
 ```sh
-cd examples/owner-stack
+cd examples/multi-instance-stack
 cp terraform.tfvars.example terraform.tfvars   # then fill it in
 export FLUXVALE_PAT=fvpat_…                    # never in a file
 export TF_VAR_tailscale_client_secret=…        # never in a file (like FLUXVALE_PAT)
@@ -185,7 +183,7 @@ Verified when:
   One known wart from the SECOND plan onward: once the gateway
   exists, its unset `organization` attribute re-plans unknown against
   the stored id and the plan shows a spurious gateway replacement
-  (provider bug, [fluxvale#693](https://github.com/fluxvale/fluxvale/issues/693));
+  (provider bug, [#2](https://github.com/fluxvale/terraform-provider-fluxvale/issues/2));
   the plan cannot actually replace the singleton. Naming the org
   explicitly — uncomment `organization` on the gateway resource and
   set your org slug — makes it stop. The same class can show as
@@ -207,7 +205,7 @@ delete** — destroy removes it from state only; opt out via the
 panel's Access tab. It applies unconditionally, so remove the
 resource to skip it entirely; to adopt an existing gateway, import it —
 neither credential is needed:
-`terraform import fluxvale_access_gateway.owner <org_id_or_slug>`.
+`terraform import fluxvale_access_gateway.gateway <org_id_or_slug>`.
 And **backups need the org to have paid once or carry the paywall
 waiver** — a 403 on the first backups save is the wallet, not a bug.
 
@@ -218,10 +216,11 @@ restore from the R2 backups or the data is gone.
 ## Deliberately not decided here
 
 The custom-domain resource IS composed (per-instance `domain`
-attribute) — what's pending is the dogfood initiative's decisions
-(domains, OIDC, money gates; a separate lane). Until it lands the
-pairings stay placeholder rows: no domain registers on apply. Two
-known platform facts for that conversation: the first
+attribute) — what's pending is the platform's instance-domain
+attachment (nothing yet links a registered domain to the instance
+that should serve it). Until that lands the domain values stay
+placeholder rows: no domain registers on apply until you set one.
+Two known platform facts for that step: the first
 `fluxvale_custom_domain` create passes the org-wallet gate
 (`ActorOrgHasPaid`), and `verified` is not resolution — the org's
 gateway still has to claim the domain (the token save, a later

@@ -11,6 +11,21 @@ does not read this file.
 
 ### Changed
 
+- The multi-instance example is renamed to
+  [`examples/multi-instance-stack`](examples/multi-instance-stack)
+  and its README rewritten as a generic example — what it
+  demonstrates and how to use it, addressed to the reader; the old
+  directory name referenced a private repository and its README
+  described a personal production setup (internal references and
+  owner pronouns, all removed). The .tf semantics are unchanged —
+  comments, descriptions and the access-gateway resource label only —
+  and the old path remains visible in git history (no rewrite)
+  ([#41](https://github.com/fluxvale/terraform-provider-fluxvale/pull/41))
+- The [`examples/personal-stack`](examples/personal-stack) README and
+  main.tf comments are rewritten in the same generic voice — addressed
+  to the reader, personal-production framing removed; technical
+  content and .tf semantics unchanged
+  ([#41](https://github.com/fluxvale/terraform-provider-fluxvale/pull/41))
 - pr-check is now required and merge-blocking via the organization
   ruleset (shared workflow v0.3.0, pinned at
   `f3a87eac78e80aa01432ca887bdff4e389f891f0`); the repository's own

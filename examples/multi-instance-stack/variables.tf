@@ -1,4 +1,4 @@
-# Every value the owner supplies, in one file. Required variables
+# Every value you supply, in one file. Required variables
 # carry no default on purpose: `tofu plan` with nothing filled in
 # errors on exactly them — that error list IS the pairing checklist
 # (README.md has the where-to-mint column). Choices with a sensible
@@ -84,7 +84,7 @@ variable "instances" {
     retention_keep: days of backups per instance; null is the server's default.
     env_vars: write-only environment for the instance, kept verbatim in state (the API never echoes it). Updates in place through one merge PATCH — a running instance rolls briefly, with no replacement and no app-data volume deletion. A null/omitted map clears the keys this resource managed. The catalog marks some app secrets required — umami's 3.4.1-bundled needs APP_SECRET — without which the app runs but stays broken.
     secret_env_vars / secret_env_vars_version: write-only secret environment, never in state or plan. The version is required with the map and must be > 0; bump it on every value change, and drop-key-plus-bump to remove. A key may not appear in both env_vars and secret_env_vars.
-    domain: registers a fluxvale_custom_domain for the instance when set — the dogfood pairings (forgejo → git.fluxvale.com, umami → analytics.fluxvale.com) are pending the dogfood plan; the null default registers nothing.
+    domain: registers a fluxvale_custom_domain for the instance when set — see the main.tf notes on what a registration does and does not yet buy; the null default registers nothing.
   EOT
   type = map(object({
     app                     = string
@@ -103,8 +103,8 @@ variable "instances" {
   }))
   # The skeleton's three shapes, pinned to catalog versions at the
   # time of writing — every domain null on purpose: an apply
-  # registers no custom domain until the dogfood plan's pairings are
-  # filled in (see terraform.tfvars.example).
+  # registers no custom domain until you fill one in (see
+  # terraform.tfvars.example).
   default = {
     forgejo = { app = "forgejo", version = "16.0.5", cpu_cores = 1.0, memory_mb = 2048, storage_gb = 10, exposure = "public", always_on = true, running = true, retention_keep = 14, env_vars = null, secret_env_vars = null, secret_env_vars_version = null, domain = null }
     memos   = { app = "memos", version = "26.11.0", cpu_cores = 0.25, memory_mb = 512, storage_gb = 5, exposure = "private", always_on = false, running = true, retention_keep = null, env_vars = null, secret_env_vars = null, secret_env_vars_version = null, domain = null }
